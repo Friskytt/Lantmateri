@@ -1,0 +1,9 @@
+eskilstuna|Eskilstuna kommun|Eskilstuna
+flen|Flens kommun|Flen
+gnesta|Gnesta kommun|Gnesta
+katrineholm|Katrineholms kommun|Katrineholm
+nykoping|Nyköpings kommun|Nyköping
+oxelosund|Oxelösunds kommun|Oxelösund
+strangnas|Strängnäs kommun|Strängnäs
+trosa|Trosa kommun|Trosa
+vingaker|Vingåkers kommun|Vingåker

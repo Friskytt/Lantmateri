@@ -1,0 +1,10 @@
+bollnas|Bollnäs kommun|Bollnäs
+gavle|Gävle kommun|Gävle
+hofors|Hofors kommun|Hofors
+hudiksvall|Hudiksvalls kommun|Hudiksvall
+ljusdal|Ljusdals kommun|Ljusdal
+nordanstig|Nordanstigs kommun|Nordanstig
+ockelbo|Ockelbo kommun|Ockelbo
+ovanaker|Ovanåkers kommun|Ovanåker
+sandviken|Sandvikens kommun|Sandviken
+soderhamn|Söderhamns kommun|Söderhamn

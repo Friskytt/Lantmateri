@@ -1,0 +1,15 @@
+avesta|Avesta kommun|Avesta
+borlange|Borlänge kommun|Borlänge
+falun|Falu kommun|Falun
+gagnef|Gagnefs kommun|Gagnef
+hedemora|Hedemora kommun|Hedemora
+leksand|Leksands kommun|Leksand
+ludvika|Ludvika kommun|Ludvika
+malungsalen|Malung-Sälens kommun|Malung-Sälen
+mora|Mora kommun|Mora
+orsa|Orsa kommun|Orsa
+rattvik|Rättviks kommun|Rättvik
+smedjebacken|Smedjebackens kommun|Smedjebacken
+sater|Säters kommun|Säter
+vansbro|Vansbro kommun|Vansbro
+alvdalen|Älvdalens kommun|Älvdalen

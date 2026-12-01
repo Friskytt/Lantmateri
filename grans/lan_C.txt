@@ -1,0 +1,8 @@
+enkoping|Enköpings kommun|Enköping
+heby|Heby kommun|Heby
+habo|Håbo kommun|Håbo
+knivsta|Knivsta kommun|Knivsta
+tierp|Tierps kommun|Tierp
+uppsala|Uppsala kommun|Uppsala
+alvkarleby|Älvkarleby kommun|Älvkarleby
+osthammar|Östhammars kommun|Östhammar

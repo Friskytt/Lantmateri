@@ -1,0 +1,15 @@
+bjurholm|Bjurholms kommun|Bjurholm
+dorotea|Dorotea kommun|Dorotea
+lycksele|Lycksele kommun|Lycksele
+mala|Malå kommun|Malå
+nordmaling|Nordmalings kommun|Nordmaling
+norsjo|Norsjö kommun|Norsjö
+robertsfors|Robertsfors kommun|Robertsfors
+skelleftea|Skellefteå kommun|Skellefteå
+sorsele|Sorsele kommun|Sorsele
+storuman|Storumans kommun|Storuman
+umea|Umeå kommun|Umeå
+vilhelmina|Vilhelmina kommun|Vilhelmina
+vindeln|Vindelns kommun|Vindeln
+vannas|Vännäs kommun|Vännäs
+asele|Åsele kommun|Åsele

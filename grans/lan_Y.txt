@@ -1,0 +1,7 @@
+harnosand|Härnösands kommun|Härnösand
+kramfors|Kramfors kommun|Kramfors
+solleftea|Sollefteå kommun|Sollefteå
+sundsvall|Sundsvalls kommun|Sundsvall
+timra|Timrå kommun|Timrå
+ange|Ånge kommun|Ånge
+ornskoldsvik|Örnsköldsviks kommun|Örnsköldsvik

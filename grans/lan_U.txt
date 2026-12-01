@@ -1,0 +1,10 @@
+arboga|Arboga kommun|Arboga
+fagersta|Fagersta kommun|Fagersta
+hallstahammar|Hallstahammars kommun|Hallstahammar
+kungsor|Kungsörs kommun|Kungsör
+koping|Köpings kommun|Köping
+norberg|Norbergs kommun|Norberg
+sala|Sala kommun|Sala
+skinnskatteberg|Skinnskattebergs kommun|Skinnskatteberg
+surahammar|Surahammars kommun|Surahammar
+vasteras|Västerås kommun|Västerås

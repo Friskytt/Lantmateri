@@ -1,0 +1,16 @@
+arvika|Arvika kommun|Arvika
+eda|Eda kommun|Eda
+filipstad|Filipstads kommun|Filipstad
+forshaga|Forshaga kommun|Forshaga
+grums|Grums kommun|Grums
+hagfors|Hagfors kommun|Hagfors
+hammaro|Hammarö kommun|Hammarö
+karlstad|Karlstads kommun|Karlstad
+kil|Kils kommun|Kil
+kristinehamn|Kristinehamns kommun|Kristinehamn
+munkfors|Munkfors kommun|Munkfors
+storfors|Storfors kommun|Storfors
+sunne|Sunne kommun|Sunne
+saffle|Säffle kommun|Säffle
+torsby|Torsby kommun|Torsby
+arjang|Årjängs kommun|Årjäng

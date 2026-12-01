@@ -1,0 +1,8 @@
+berg|Bergs kommun|Berg
+bracke|Bräcke kommun|Bräcke
+harjedalen|Härjedalens kommun|Härjedalen
+krokom|Krokoms kommun|Krokom
+ragunda|Ragunda kommun|Ragunda
+stromsund|Strömsunds kommun|Strömsund
+are|Åre kommun|Åre
+ostersund|Östersunds kommun|Östersund

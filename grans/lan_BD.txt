@@ -1,0 +1,14 @@
+arjeplog|Arjeplogs kommun|Arjeplog
+arvidsjaur|Arvidsjaurs kommun|Arvidsjaur
+boden|Bodens kommun|Boden
+gallivare|Gällivare kommun|Gällivare
+haparanda|Haparanda kommun|Haparanda
+jokkmokk|Jokkmokks kommun|Jokkmokk
+kalix|Kalix kommun|Kalix
+kiruna|Kiruna kommun|Kiruna
+lulea|Luleå kommun|Luleå
+pajala|Pajala kommun|Pajala
+pitea|Piteå kommun|Piteå
+alvsbyn|Älvsbyns kommun|Älvsbyn
+overkalix|Överkalix kommun|Överkalix
+overtornea|Övertorneå kommun|Övertorneå

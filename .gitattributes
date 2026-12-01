@@ -1,0 +1,5 @@
+# Skripten körs i WSL – behåll LF även vid utcheckning på Windows.
+* text=auto eol=lf
+*.shp binary
+*.shx binary
+*.dbf binary

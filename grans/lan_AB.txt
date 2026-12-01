@@ -1,0 +1,26 @@
+botkyrka|Botkyrka kommun|Botkyrka
+danderyd|Danderyds kommun|Danderyd
+ekero|Ekerö kommun|Ekerö
+haninge|Haninge kommun|Haninge
+huddinge|Huddinge kommun|Huddinge
+jarfalla|Järfälla kommun|Järfälla
+lidingo|Lidingö kommun|Lidingö
+nacka|Nacka kommun|Nacka
+norrtalje|Norrtälje kommun|Norrtälje
+nykvarn|Nykvarns kommun|Nykvarn
+nynashamn|Nynäshamns kommun|Nynäshamn
+salem|Salems kommun|Salem
+sigtuna|Sigtuna kommun|Sigtuna
+sollentuna|Sollentuna kommun|Sollentuna
+solna|Solna kommun|Solna
+stockholm|Stockholms kommun|Stockholm
+sundbyberg|Sundbybergs kommun|Sundbyberg
+sodertalje|Södertälje kommun|Södertälje
+tyreso|Tyresö kommun|Tyresö
+taby|Täby kommun|Täby
+upplandsvasby|Upplands Väsby kommun|Upplands Väsby
+upplandsbro|Upplands-Bro kommun|Upplands-Bro
+vallentuna|Vallentuna kommun|Vallentuna
+vaxholm|Vaxholms kommun|Vaxholm
+varmdo|Värmdö kommun|Värmdö
+osteraker|Österåkers kommun|Österåker

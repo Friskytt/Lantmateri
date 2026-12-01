@@ -1,0 +1,13 @@
+boxholm|Boxholms kommun|Boxholm
+finspang|Finspångs kommun|Finspång
+kinda|Kinda kommun|Kinda
+linkoping|Linköpings kommun|Linköping
+mjolby|Mjölby kommun|Mjölby
+motala|Motala kommun|Motala
+norrkoping|Norrköpings kommun|Norrköping
+soderkoping|Söderköpings kommun|Söderköping
+vadstena|Vadstena kommun|Vadstena
+valdemarsvik|Valdemarsviks kommun|Valdemarsvik
+ydre|Ydre kommun|Ydre
+atvidaberg|Åtvidabergs kommun|Åtvidaberg
+odeshog|Ödeshögs kommun|Ödeshög

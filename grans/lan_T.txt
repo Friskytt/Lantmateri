@@ -1,0 +1,12 @@
+askersund|Askersunds kommun|Askersund
+degerfors|Degerfors kommun|Degerfors
+hallsberg|Hallsbergs kommun|Hallsberg
+hallefors|Hällefors kommun|Hällefors
+karlskoga|Karlskoga kommun|Karlskoga
+kumla|Kumla kommun|Kumla
+laxa|Laxå kommun|Laxå
+lekeberg|Lekebergs kommun|Lekeberg
+lindesberg|Lindesbergs kommun|Lindesberg
+ljusnarsberg|Ljusnarsbergs kommun|Ljusnarsberg
+nora|Nora kommun|Nora
+orebro|Örebro kommun|Örebro

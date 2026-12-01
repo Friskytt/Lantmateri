@@ -1,0 +1,6 @@
+falkenberg|Falkenbergs kommun|Falkenberg
+halmstad|Halmstads kommun|Halmstad
+hylte|Hylte kommun|Hylte
+kungsbacka|Kungsbacka kommun|Kungsbacka
+laholm|Laholms kommun|Laholm
+varberg|Varbergs kommun|Varberg
