@@ -14,10 +14,12 @@ param(
     [string]$KeyFile = "C:\WinWebb\appdata\bygdeinventering-web\byggko.key",
     [string]$LogDir = "F:\SPARA\Kartprogram\byggko",
     [int]$MinFreeGb = 150,
-    [int]$PollSeconds = 60,
+    [int]$PollSeconds = 30,
     [switch]$DryRun
 )
 $ErrorActionPreference = "Stop"
+# wsl.exe skriver UTF-8 – annars blir å/ä/ö i kommunnamnen fel (konsolens teckentabell är 850).
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $LM = "/mnt/c/Users/goran/source/repos/lantmateri"
 
 $mutex = [System.Threading.Mutex]::new($false, "Local\MendysByggko")
@@ -76,21 +78,42 @@ function Test-Running([string]$tag) {
     (Invoke-Wsl "pgrep -f -- '$tag' > /dev/null && echo ja || echo nej").Text -eq "ja"
 }
 
+function Get-TreeBash([string]$tag) {
+    # Sätter $P till hela processträdet under jobbets skript (bygg_kommun.sh, python, gdal, curl …) – inget annat.
+    'tree(){ for c in $(pgrep -P $1); do tree $c; done; echo $1; }; ' +
+    "P=`$(for p in `$(pgrep -f -- '$tag'); do tree `$p; done); "
+}
+
 function Stop-Build([string]$tag, [string]$kid) {
-    # Hela processträdet under jobbets skript (bygg_kommun.sh, python, gdal …) – inget annat.
-    $bash = 'tree(){ for c in $(pgrep -P $1); do tree $c; done; echo $1; }; ' +
-            "P=`$(for p in `$(pgrep -f -- '$tag'); do tree `$p; done); " +
+    $bash = (Get-TreeBash $tag) +
             '[ -n "$P" ] && kill -STOP $P 2>/dev/null; [ -n "$P" ] && kill -TERM $P 2>/dev/null; kill -CONT $P 2>/dev/null; sleep 5; [ -n "$P" ] && kill -9 $P 2>/dev/null; true'
     Invoke-Wsl $bash | Out-Null
 }
 
-function Send-Report($job, [string]$status, [string]$message, [string]$file) {
+# Pausa direkt = frys processträdet (SIGSTOP); Fortsätt = SIGCONT. Avbrutna nedladdningar görs om av byggskripten.
+# Nya processer som startar mellan pgrep och kill fångas nästa varv (Suspend körs två gånger med kort paus).
+function Suspend-Build([string]$tag) {
+    Invoke-Wsl ((Get-TreeBash $tag) + '[ -n "$P" ] && kill -STOP $P 2>/dev/null; true') | Out-Null
+    Start-Sleep 2
+    Invoke-Wsl ((Get-TreeBash $tag) + '[ -n "$P" ] && kill -STOP $P 2>/dev/null; true') | Out-Null
+}
+
+function Resume-Build([string]$tag) {
+    Invoke-Wsl ((Get-TreeBash $tag) + '[ -n "$P" ] && kill -CONT $P 2>/dev/null; true') | Out-Null
+}
+
+function Test-Paused([string]$tag) {
+    # Frysta processer har status T i ps. (ps varnar på stderr om terminalbredden i wsl.exe – den kastas.)
+    (Invoke-Wsl ((Get-TreeBash $tag) + '[ -n "$P" ] && ps -o stat= -p $(echo $P | tr " " ",") 2>/dev/null | grep -q "^ *T" && echo ja || echo nej')).Text -match '(^|\n)ja$'
+}
+
+function Send-Report($job, [string]$status, [string]$message, [string]$file, [bool]$paused = $false) {
+    # Svaret { cancel, pause } – $null om webben inte gick att nå.
     try {
-        $r = Invoke-Queue "/$($job.id)/report" @{ status = $status; step = (Get-Step $file); message = $message; log = (Get-LogTail $file) }
-        return [bool]$r.cancel
+        Invoke-Queue "/$($job.id)/report" @{ status = $status; step = (Get-Step $file); message = $message; log = (Get-LogTail $file); paused = $paused }
     } catch {
         Write-Log "Kunde inte rapportera till webben: $($_.Exception.Message)"
-        return $false
+        $null
     }
 }
 
@@ -145,6 +168,8 @@ function Invoke-Job($job) {
         Write-Log "Jobb $($job.id): bygget av $namn pågår redan – följer det"
     }
 
+    $paused = $running -and (Test-Paused $tag)
+    if ($paused) { Write-Log "Jobb $($job.id): bygget är pausat" }
     while ($true) {
         if (Test-Path $exitFile) { break }
         if (-not (Test-Running $tag)) {
@@ -155,13 +180,26 @@ function Invoke-Job($job) {
             Write-Log "Jobb $($job.id): $msg"
             return
         }
-        $cancel = Send-Report $job "running" (Get-LastLine $file) $file
-        if ($cancel) {
+        $r = Send-Report $job "running" $(if ($paused) { "Pausat." } else { Get-LastLine $file }) $file $paused
+        if ($r -and $r.cancel) {
             Write-Log "Jobb $($job.id): avbryts på begäran"
             Stop-Build $tag $kid
             Add-Content $file "[$(Get-Date -Format HH:mm:ss)] Avbrutet från Kontrollpanel." -Encoding utf8
             Send-Report $job "cancelled" "Avbrutet. Det som redan var publicerat ligger kvar." $file | Out-Null
             return
+        }
+        if ($r -and [bool]$r.pause -and -not $paused) {
+            Suspend-Build $tag
+            $paused = $true
+            Add-Content $file "[$(Get-Date -Format HH:mm:ss)] Pausat från Kontrollpanel." -Encoding utf8
+            Write-Log "Jobb $($job.id): pausat"
+            Send-Report $job "running" "Pausat." $file $true | Out-Null
+        } elseif ($r -and -not [bool]$r.pause -and $paused) {
+            Resume-Build $tag
+            $paused = $false
+            Add-Content $file "[$(Get-Date -Format HH:mm:ss)] Fortsätter (från Kontrollpanel)." -Encoding utf8
+            Write-Log "Jobb $($job.id): fortsätter"
+            Send-Report $job "running" "Fortsätter." $file $false | Out-Null
         }
         Start-Sleep $PollSeconds
     }
@@ -180,6 +218,9 @@ while ($true) {
     try {
         $job = Invoke-Queue "/next" @{ host = $env:COMPUTERNAME }
         if ($null -ne $job.id) { Invoke-Job $job; continue }
+        $qp = [bool]$job.queuePaused
+        if ($qp -ne [bool]$script:lastQueuePaused) { Write-Log $(if ($qp) { "Kön är pausad" } else { "Kön är igång" }) }
+        $script:lastQueuePaused = $qp
     } catch {
         Write-Log "Fel: $($_.Exception.Message)"
     }
